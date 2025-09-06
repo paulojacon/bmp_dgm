@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    working_dir: /app
+    volumes:
+      - frontend-build:/app/dist
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    ports:
+      - "5001:5001"
+    volumes:
+      - frontend-build:/app/src/static
+    environment:
+      - FLASK_ENV=production
+      - SECRET_KEY=sua_chave_muito_segura
+      - DATABASE_URL=sqlite:///db.sqlite3
+
+volumes:
+  frontend-build:
